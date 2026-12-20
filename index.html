@@ -236,6 +236,10 @@ table.cmp{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
 .tier.feat li{border-color:#1d4066}
 .tier li::before{content:"✓";position:absolute;left:0;color:var(--gold-700);font-weight:700}
 .tier.feat li::before{color:var(--gold)}
+.tier li.incl{font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-left:0}
+.tier li.incl::before{content:none}
+.tier.feat li.incl{color:#fff}
+.plus{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--gold);color:#241a05;font-weight:800;font-size:16px;flex:none;box-shadow:0 3px 10px -2px rgba(194,161,90,.9)}
 </style>
 <section class="price" id="pricing">
   <div class="wrap" style="text-align:center">
@@ -266,13 +270,13 @@ table.cmp{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
         <div class="amt"><small>AED </small><span data-couple="3,999" data-single="2,499">3,999</span></div>
         <div class="court">+ AED 950 court fee per will (paid to ADJD)</div>
         <ul>
-          <li>Everything in Essential</li>
+          <li class="incl">Everything in Essential <span class="plus">+</span></li>
           <li>1-to-1 advisor consultation</li>
           <li>We complete your details for you</li>
           <li>Arabic legal translation</li>
           <li>Full ADJD coordination + notary appointment</li>
           <li><b>Legacy Vault included — your secure digital vault (1 year)</b> <i class="info" data-tip="Your Legacy Vault safely keeps your registered will and the key documents your family will need, in one place — released to the people you trust when the time comes.">i</i></li>
-          <li>One free amendment</li>
+          <li>Unlimited revisions to your English draft <i class="info" data-tip="We revise your English draft as many times as it takes to get it right (fair use, up to 15 rounds). Once it is translated into Arabic, any further change is charged at cost.">i</i></li>
         </ul>
         <a class="btn btn-gold" href="#start" onclick="openWizard();return false;">Start</a>
       </div>
@@ -282,7 +286,7 @@ table.cmp{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
         <div class="amt"><small>AED </small><span data-couple="5,999" data-single="3,999">5,999</span></div>
         <div class="court">+ AED 950 court fee per will (paid to ADJD)</div>
         <ul>
-          <li>Everything in Concierge</li>
+          <li class="incl">Everything in Concierge <span class="plus">+</span></li>
           <li>Guardianship planning session</li>
           <li>Power of Attorney draft included</li>
           <li>Cross-border asset guidance</li>
@@ -306,13 +310,17 @@ table.cmp{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
 .vaultcard .k{color:var(--gold);font-size:18px}
 .info{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--gold-700);color:#fff;font-size:10px;font-style:normal;font-weight:700;cursor:help;position:relative;vertical-align:middle;margin-left:5px}
 .info:hover::after{content:attr(data-tip);position:absolute;bottom:140%;left:50%;transform:translateX(-50%);width:230px;background:var(--navy);color:#eaf0f6;font-size:12px;font-weight:400;line-height:1.45;padding:9px 11px;border-radius:8px;box-shadow:var(--shadow);z-index:30;white-space:normal;text-align:left}
+.lvbadge{display:inline-flex;align-items:center;gap:10px;font-family:var(--ff-serif);font-weight:600;font-size:clamp(26px,3.6vw,36px);line-height:1.1;color:var(--gold-700);letter-spacing:.3px;margin:4px 0 14px;position:relative}
+.lvbadge .lk{font-size:.74em}
+.lvbadge::after{content:"";position:absolute;left:0;bottom:-6px;width:62px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold),transparent)}
 </style>
 <section class="vault">
   <div class="wrap">
     <div>
       <div class="eyebrow">The difference most services miss</div>
+      <div class="lvbadge"><span class="lk">🔐</span> Legacy Vault</div>
       <h2>A will is only useful if your family can find it</h2>
-      <p class="muted">Every will we prepare comes with your own secure digital vault — a safe place to keep your registered will and the key documents your family will need, ready to be released to the people you trust when the time comes.</p>
+      <p class="muted">Every will we prepare comes with your own <b>Legacy Vault</b> — a secure digital place to keep your registered will and the key documents your family will need, ready to be released to the people you trust when the time comes.</p>
       <p class="disclaimer">Included with Concierge and above. Available as an add-on with Essential.</p>
     </div>
     <div class="vaultcard">
