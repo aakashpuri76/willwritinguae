@@ -523,7 +523,8 @@ function buildSteps(){
   ];
 }
 function visibleSteps(){return STEPS.filter(s=>!s.show||s.show())}
-function openWizard(){buildSteps();state.step=0;render();document.getElementById('ov').classList.add('on')}
+function openWizard(){if(state.done){restartWizard()}else{buildSteps();state.step=0;document.querySelector('.wz .foot').style.display='flex';render()}document.getElementById('ov').classList.add('on')}
+function restartWizard(){Object.assign(state,{step:0,plan:'',name:'',email:'',phone:'',nationality:'',residency:'',emirate:'',marital:'',spouse:'',haskids:'',kids:[],guardian:'',interim:'',executor:'',substitute:'',beneficiary:'',shares:'',assets:'',hasBusiness:'',businessName:'',businessShare:'',businessHeir:'',homeWill:'',homeWillCountries:'',wantHomeSupport:'',homeSupportCountries:'',done:false});document.querySelector('.wz .foot').style.display='flex';buildSteps();render()}
 function closeWizard(){document.getElementById('ov').classList.remove('on')}
 function esc(s){return(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 function optHtml(key,opts){return`<div class="opt">${opts.map(([v,l])=>`<button type="button" class="${state[key]===v?'sel':''}" onclick="pick('${key}','${v}')">${l}</button>`).join('')}</div>`}
@@ -587,11 +588,18 @@ function summaryHtml(){
 function submitLead(){
   capture();state.done=true;
   // NOTE: on the live site this posts to a UAE-hosted endpoint + emails the team. In preview it confirms on screen.
+  const fn=state.name?', '+esc(state.name.split(' ')[0]):'';
+  const waMsg=encodeURIComponent('Hi, I just completed the Will Readiness Check'+(state.name?' ('+state.name+')':'')+' and would like to go ahead with my ADJD will.');
   document.getElementById('wzbody').innerHTML=`<div style="text-align:center;padding:14px 0">
     <div style="font-size:46px">✅</div>
-    <h3>Thank you${state.name?', '+esc(state.name.split(' ')[0]):''}!</h3>
+    <h3>Thank you${fn}!</h3>
     <p class="muted">Your Will Readiness Summary is ready and your details are saved. Our specialist team will reach out shortly to prepare your bilingual ADJD will.</p>
-    <div class="summary" style="text-align:left;margin-top:12px">${summaryHtml()}</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin:18px 0 4px">
+      <a class="btn btn-gold" href="https://wa.me/971502205354?text=${waMsg}" target="_blank" rel="noopener">Message us on WhatsApp now →</a>
+      <button class="btn btn-ghost" type="button" onclick="closeWizard()">Done — close</button>
+    </div>
+    <button class="back" type="button" onclick="restartWizard()" style="margin-top:6px">↺ Start a new check</button>
+    <div class="summary" style="text-align:left;margin-top:16px">${summaryHtml()}</div>
   </div>`;
   document.querySelector('.wz .foot').style.display='none';
   snap();
